@@ -1,0 +1,21 @@
+services:
+  - type: worker
+    name: nayzora-media-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    disk:
+      name: nayzora-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_USER_ID
+        value: "7757970033"
+      - key: CHANNEL_ID
+        value: "@NayzoraNetwork"
+      - key: TIMEZONE
+        value: "Asia/Tehran"
+      - key: DB_PATH
+        value: "/var/data/nayzora.sqlite3"
